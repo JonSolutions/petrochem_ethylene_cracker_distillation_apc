@@ -24,3 +24,4 @@ export interface ColdBoxTurboexpanderPacket {
   readonly harmonicDistortion: number;
   readonly ambientStressFactor: number;
   readonly redundantChannelHealthy: boolean;
+}
