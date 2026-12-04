@@ -146,3 +146,6 @@ export class ColdBoxTurboexpanderDeterministicSimulatorM14S1 {
     };
   }
 
+  private updateRegime(mDist: number, healthy: boolean): void {
+    if (!healthy || mDist > 6.0) {
+      this.consecutiveFaults += 1;
