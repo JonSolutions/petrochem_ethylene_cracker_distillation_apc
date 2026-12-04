@@ -145,3 +145,4 @@ export class ColdBoxTurboexpanderDeterministicSimulatorM14S1 {
       interlockTripped: this.activeRegime === "INTERLOCK_SCRAM_LATCHED",
     };
   }
+
