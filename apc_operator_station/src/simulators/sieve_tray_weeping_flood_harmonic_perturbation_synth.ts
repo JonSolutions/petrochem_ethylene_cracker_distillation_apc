@@ -44,3 +44,16 @@ export interface ColdBoxTurboexpanderEval {
 export const NOMINAL_SETPOINT_A_14: number = -102.500000;
 export const NOMINAL_TOLERANCE_A_14: number = 0.450000;
 export const NOMINAL_SETPOINT_B_14: number = 1420.000000;
+export const PRIMARY_LAW_COEFF_14: number = 2.45000000e+00;
+export const SECONDARY_LAW_COEFF_14: number = 1.42000000e+03;
+
+export class ColdBoxTurboexpanderDeterministicSimulatorM14S1 {
+  private readonly nodeId: string;
+  private readonly dtSec: number;
+  private readonly setpoint: number;
+  private readonly tolerance: number;
+  private stateX: [number, number, number, number];
+  private covDiag: [number, number, number, number];
+  private readonly windowHistory: number[] = [];
+  private readonly innovationHistory: number[] = [];
+  private consecutiveFaults: number = 0;
