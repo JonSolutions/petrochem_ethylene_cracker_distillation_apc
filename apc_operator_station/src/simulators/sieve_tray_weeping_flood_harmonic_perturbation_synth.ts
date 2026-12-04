@@ -67,3 +67,9 @@ export class ColdBoxTurboexpanderDeterministicSimulatorM14S1 {
     this.tolerance = 0.450000;
     this.stateX = [-102.500000, 0.0, -15.375000, 1.0];
     this.covDiag = [0.450000, 0.225000, 0.360000, 0.01];
+  }
+
+  public validatePacket(pkt: ColdBoxTurboexpanderPacket): boolean {
+    if (pkt.epochMs <= 0) return false;
+    if (!Number.isFinite(pkt.overhead_ethylene_loss_ppm)) return false;
+    if (!Number.isFinite(pkt.joule_thomson_reflux_c)) return false;
