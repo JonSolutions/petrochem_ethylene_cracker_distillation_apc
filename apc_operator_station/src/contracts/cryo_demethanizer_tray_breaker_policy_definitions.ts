@@ -31,3 +31,11 @@ export interface SteamQuenchCoolerEval {
   readonly epochMs: number;
   readonly posteriorEstimate: number;
   readonly posteriorVelocity: number;
+  readonly innovationResidual: number;
+  readonly kalmanGain: number;
+  readonly mahalanobisDistance: number;
+  readonly helmholtzEnergy: number;
+  readonly controlActuationEffort: number;
+  readonly allanVariance: number;
+  readonly activeRegime: SteamQuenchCoolerOperationalRegime;
+  readonly interlockTripped: boolean;
