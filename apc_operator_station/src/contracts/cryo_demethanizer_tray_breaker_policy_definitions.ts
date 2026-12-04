@@ -21,3 +21,13 @@ export interface SteamQuenchCoolerPacket {
   readonly decoke_run_length_days: number;
   readonly reflux_to_feed_ratio: number;
   readonly percent_jet_flood: number;
+  readonly harmonicDistortion: number;
+  readonly ambientStressFactor: number;
+  readonly redundantChannelHealthy: boolean;
+}
+
+export interface SteamQuenchCoolerEval {
+  readonly nodeId: string;
+  readonly epochMs: number;
+  readonly posteriorEstimate: number;
+  readonly posteriorVelocity: number;
