@@ -43,3 +43,15 @@ export interface CentrifugalChargeCompEval {
 
 export const NOMINAL_SETPOINT_A_13: number = 16.500000;
 export const NOMINAL_TOLERANCE_A_13: number = 0.250000;
+export const NOMINAL_SETPOINT_B_13: number = 1.200000;
+export const PRIMARY_LAW_COEFF_13: number = 7.85000000e+01;
+export const SECONDARY_LAW_COEFF_13: number = 8.40000000e+01;
+
+export class CentrifugalChargeCompDeterministicSimulatorM13S1 {
+  private readonly nodeId: string;
+  private readonly dtSec: number;
+  private readonly setpoint: number;
+  private readonly tolerance: number;
+  private stateX: [number, number, number, number];
+  private covDiag: [number, number, number, number];
+  private readonly windowHistory: number[] = [];
