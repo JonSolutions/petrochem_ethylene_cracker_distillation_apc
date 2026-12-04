@@ -25,3 +25,8 @@ export interface ColdBoxTurboexpanderPacket {
   readonly ambientStressFactor: number;
   readonly redundantChannelHealthy: boolean;
 }
+
+export interface ColdBoxTurboexpanderEval {
+  readonly nodeId: string;
+  readonly epochMs: number;
+  readonly posteriorEstimate: number;
