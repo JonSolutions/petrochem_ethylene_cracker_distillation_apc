@@ -29,3 +29,17 @@ export interface CentrifugalChargeCompPacket {
 export interface CentrifugalChargeCompEval {
   readonly nodeId: string;
   readonly epochMs: number;
+  readonly posteriorEstimate: number;
+  readonly posteriorVelocity: number;
+  readonly innovationResidual: number;
+  readonly kalmanGain: number;
+  readonly mahalanobisDistance: number;
+  readonly helmholtzEnergy: number;
+  readonly controlActuationEffort: number;
+  readonly allanVariance: number;
+  readonly activeRegime: CentrifugalChargeCompOperationalRegime;
+  readonly interlockTripped: boolean;
+}
+
+export const NOMINAL_SETPOINT_A_13: number = 16.500000;
+export const NOMINAL_TOLERANCE_A_13: number = 0.250000;
