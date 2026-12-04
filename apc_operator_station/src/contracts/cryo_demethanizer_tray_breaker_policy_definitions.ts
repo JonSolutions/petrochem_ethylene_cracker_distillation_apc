@@ -15,3 +15,9 @@ export type SteamQuenchCoolerOperationalRegime =
 
 export interface SteamQuenchCoolerPacket {
   readonly packetId: string;
+  readonly facilityNodeId: string;
+  readonly epochMs: number;
+  readonly tle_fouling_dp_bar: number;
+  readonly decoke_run_length_days: number;
+  readonly reflux_to_feed_ratio: number;
+  readonly percent_jet_flood: number;
