@@ -8,3 +8,10 @@
 export type FrontEndHydrogenationOperationalRegime =
   | "COLD_STANDBY"
   | "PRE_START_CHECK"
+  | "CLOSED_LOOP_NOMINAL"
+  | "HIGH_GRADIENT_DAMPING"
+  | "DEGRADED_FALLBACK"
+  | "INTERLOCK_SCRAM_LATCHED";
+
+export interface FrontEndHydrogenationPacket {
+  readonly packetId: string;
