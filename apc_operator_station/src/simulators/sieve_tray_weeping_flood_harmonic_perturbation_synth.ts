@@ -209,3 +209,7 @@ export class ColdBoxTurboexpanderDeterministicSimulatorM14S1 {
       };
       results.push(this.stepFilter(pkt));
     }
+    return results;
+  }
+}
+
