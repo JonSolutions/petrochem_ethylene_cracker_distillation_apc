@@ -39,3 +39,5 @@ export interface SteamQuenchCoolerEval {
   readonly allanVariance: number;
   readonly activeRegime: SteamQuenchCoolerOperationalRegime;
   readonly interlockTripped: boolean;
+}
+
