@@ -98,3 +98,4 @@ export class ColdBoxTurboexpanderDeterministicSimulatorM14S1 {
         activeRegime: this.activeRegime,
         interlockTripped: true,
       };
+    }
