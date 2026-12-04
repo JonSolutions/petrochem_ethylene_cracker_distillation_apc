@@ -13,3 +13,5 @@ export type SteamQuenchCoolerOperationalRegime =
   | "DEGRADED_FALLBACK"
   | "INTERLOCK_SCRAM_LATCHED";
 
+export interface SteamQuenchCoolerPacket {
+  readonly packetId: string;
