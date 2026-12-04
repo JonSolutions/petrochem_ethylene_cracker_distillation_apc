@@ -10,3 +10,12 @@ export type MillisecCrackingTubeOperationalRegime =
   | "PRE_START_CHECK"
   | "CLOSED_LOOP_NOMINAL"
   | "HIGH_GRADIENT_DAMPING"
+  | "DEGRADED_FALLBACK"
+  | "INTERLOCK_SCRAM_LATCHED";
+
+export interface MillisecCrackingTubePacket {
+  readonly packetId: string;
+  readonly facilityNodeId: string;
+  readonly epochMs: number;
+  readonly coil_outlet_cot_celsius: number;
+  readonly propylene_ethylene_ratio: number;
