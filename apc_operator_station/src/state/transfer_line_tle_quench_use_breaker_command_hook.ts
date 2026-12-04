@@ -11,3 +11,8 @@ export type QuadraticDmcSolverOperationalRegime =
   | "CLOSED_LOOP_NOMINAL"
   | "HIGH_GRADIENT_DAMPING"
   | "DEGRADED_FALLBACK"
+  | "INTERLOCK_SCRAM_LATCHED";
+
+export interface QuadraticDmcSolverPacket {
+  readonly packetId: string;
+  readonly facilityNodeId: string;
