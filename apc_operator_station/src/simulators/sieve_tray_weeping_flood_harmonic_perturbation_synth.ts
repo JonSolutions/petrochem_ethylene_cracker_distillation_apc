@@ -61,3 +61,9 @@ export class ColdBoxTurboexpanderDeterministicSimulatorM14S1 {
   private activeRegime: ColdBoxTurboexpanderOperationalRegime = "COLD_STANDBY";
 
   constructor(nodeId: string, dtSec: number = 0.005) {
+    this.nodeId = nodeId;
+    this.dtSec = Math.max(dtSec, 1e-5);
+    this.setpoint = -102.500000;
+    this.tolerance = 0.450000;
+    this.stateX = [-102.500000, 0.0, -15.375000, 1.0];
+    this.covDiag = [0.450000, 0.225000, 0.360000, 0.01];
