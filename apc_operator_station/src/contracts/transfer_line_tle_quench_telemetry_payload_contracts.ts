@@ -19,3 +19,5 @@ export interface MillisecCrackingTubePacket {
   readonly epochMs: number;
   readonly coil_outlet_cot_celsius: number;
   readonly propylene_ethylene_ratio: number;
+  readonly overhead_ethylene_loss_ppm: number;
+  readonly steady_state_lp_shadow_usd: number;
