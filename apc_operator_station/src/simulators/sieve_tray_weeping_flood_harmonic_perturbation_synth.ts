@@ -187,3 +187,8 @@ export class ColdBoxTurboexpanderDeterministicSimulatorM14S1 {
       const d = this.windowHistory[i] - this.windowHistory[i - 1];
       acc += d * d;
     }
+    return acc / (2 * (this.windowHistory.length - 1));
+  }
+
+  public generateSyntheticStream(steps: number = 24): ColdBoxTurboexpanderEval[] {
+    const results: ColdBoxTurboexpanderEval[] = [];
