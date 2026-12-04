@@ -18,3 +18,8 @@ export interface FrontEndHydrogenationPacket {
   readonly facilityNodeId: string;
   readonly epochMs: number;
   readonly green_oil_selectivity_pct: number;
+  readonly co_poison_guard_ppm: number;
+  readonly co2_h2s_slip_ppm: number;
+  readonly net_heating_nhvcz_btu: number;
+  readonly harmonicDistortion: number;
+  readonly ambientStressFactor: number;
