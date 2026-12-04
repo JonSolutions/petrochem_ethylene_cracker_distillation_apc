@@ -1,0 +1,6 @@
+/**
+ * Domain: Steam Cracker Pyrolysis Furnace Coil Severity, Cryogenic Demethanizer Pi
+ * Module: frontend/transfer_line_tle_quench_breaker_policy_definitions_12
+ * Standard: ISA-88-ISA-95-API-RP554-APC-2026
+ * Governing Law: DynamicMatrixControlQPObjective (coeff=1.4200e+03)
+ */
