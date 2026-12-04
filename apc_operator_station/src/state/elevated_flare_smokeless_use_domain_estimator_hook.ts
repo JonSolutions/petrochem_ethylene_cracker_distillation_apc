@@ -29,3 +29,10 @@ export interface FrontEndHydrogenationPacket {
 export interface FrontEndHydrogenationEval {
   readonly nodeId: string;
   readonly epochMs: number;
+  readonly posteriorEstimate: number;
+  readonly posteriorVelocity: number;
+  readonly innovationResidual: number;
+  readonly kalmanGain: number;
+  readonly mahalanobisDistance: number;
+  readonly helmholtzEnergy: number;
+  readonly controlActuationEffort: number;
