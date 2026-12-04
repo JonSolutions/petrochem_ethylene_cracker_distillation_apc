@@ -11,3 +11,5 @@ export type SteamQuenchCoolerOperationalRegime =
   | "CLOSED_LOOP_NOMINAL"
   | "HIGH_GRADIENT_DAMPING"
   | "DEGRADED_FALLBACK"
+  | "INTERLOCK_SCRAM_LATCHED";
+
