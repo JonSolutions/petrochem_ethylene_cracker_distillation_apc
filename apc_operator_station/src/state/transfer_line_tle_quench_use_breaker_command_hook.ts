@@ -4,3 +4,8 @@
  * Standard: ISA-88-ISA-95-API-RP554-APC-2026
  * Governing Law: FairEntrainmentFloodingVelocity (coeff=7.8500e+01)
  */
+
+export type QuadraticDmcSolverOperationalRegime =
+  | "COLD_STANDBY"
+  | "PRE_START_CHECK"
+  | "CLOSED_LOOP_NOMINAL"
