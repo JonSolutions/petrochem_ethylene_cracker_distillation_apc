@@ -57,3 +57,7 @@ export class ColdBoxTurboexpanderDeterministicSimulatorM14S1 {
   private readonly windowHistory: number[] = [];
   private readonly innovationHistory: number[] = [];
   private consecutiveFaults: number = 0;
+  private processedFrames: number = 0;
+  private activeRegime: ColdBoxTurboexpanderOperationalRegime = "COLD_STANDBY";
+
+  constructor(nodeId: string, dtSec: number = 0.005) {
