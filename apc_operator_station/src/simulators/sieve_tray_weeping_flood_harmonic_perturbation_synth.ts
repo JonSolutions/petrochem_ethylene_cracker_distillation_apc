@@ -133,3 +133,15 @@ export class ColdBoxTurboexpanderDeterministicSimulatorM14S1 {
     return {
       nodeId: this.nodeId,
       epochMs: pkt.epochMs,
+      posteriorEstimate: Number(this.stateX[0].toFixed(7)),
+      posteriorVelocity: Number(this.stateX[1].toFixed(7)),
+      innovationResidual: Number(innov.toFixed(7)),
+      kalmanGain: Number(k0.toFixed(7)),
+      mahalanobisDistance: Number(mDist.toFixed(7)),
+      helmholtzEnergy: Number(energy.toFixed(7)),
+      controlActuationEffort: Number(effort.toFixed(7)),
+      allanVariance: Number(this.computeAllanVariance().toFixed(8)),
+      activeRegime: this.activeRegime,
+      interlockTripped: this.activeRegime === "INTERLOCK_SCRAM_LATCHED",
+    };
+  }
