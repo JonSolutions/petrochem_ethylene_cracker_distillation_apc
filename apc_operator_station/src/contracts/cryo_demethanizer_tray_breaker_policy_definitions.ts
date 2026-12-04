@@ -4,3 +4,10 @@
  * Standard: ISA-88-ISA-95-API-RP554-APC-2026
  * Governing Law: DynamicMatrixControlQPObjective (coeff=1.4200e+03)
  */
+
+export type SteamQuenchCoolerOperationalRegime =
+  | "COLD_STANDBY"
+  | "PRE_START_CHECK"
+  | "CLOSED_LOOP_NOMINAL"
+  | "HIGH_GRADIENT_DAMPING"
+  | "DEGRADED_FALLBACK"
