@@ -62,3 +62,7 @@ export class CentrifugalChargeCompDeterministicSimulatorM13S1 {
 
   constructor(nodeId: string, dtSec: number = 0.005) {
     this.nodeId = nodeId;
+    this.dtSec = Math.max(dtSec, 1e-5);
+    this.setpoint = 16.500000;
+    this.tolerance = 0.250000;
+    this.stateX = [16.500000, 0.0, 2.475000, 1.0];
