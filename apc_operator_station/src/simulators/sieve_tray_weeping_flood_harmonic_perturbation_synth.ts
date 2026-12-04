@@ -35,3 +35,12 @@ export interface ColdBoxTurboexpanderEval {
   readonly kalmanGain: number;
   readonly mahalanobisDistance: number;
   readonly helmholtzEnergy: number;
+  readonly controlActuationEffort: number;
+  readonly allanVariance: number;
+  readonly activeRegime: ColdBoxTurboexpanderOperationalRegime;
+  readonly interlockTripped: boolean;
+}
+
+export const NOMINAL_SETPOINT_A_14: number = -102.500000;
+export const NOMINAL_TOLERANCE_A_14: number = 0.450000;
+export const NOMINAL_SETPOINT_B_14: number = 1420.000000;
