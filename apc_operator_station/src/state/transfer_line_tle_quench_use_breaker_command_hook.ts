@@ -16,3 +16,13 @@ export type QuadraticDmcSolverOperationalRegime =
 export interface QuadraticDmcSolverPacket {
   readonly packetId: string;
   readonly facilityNodeId: string;
+  readonly epochMs: number;
+  readonly steady_state_lp_shadow_usd: number;
+  readonly mv_move_suppression: number;
+  readonly moisture_breakthrough_ppm: number;
+  readonly coil_outlet_cot_celsius: number;
+  readonly harmonicDistortion: number;
+  readonly ambientStressFactor: number;
+  readonly redundantChannelHealthy: boolean;
+}
+
