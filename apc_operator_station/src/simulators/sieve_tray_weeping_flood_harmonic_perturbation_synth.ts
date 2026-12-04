@@ -122,3 +122,4 @@ export class ColdBoxTurboexpanderDeterministicSimulatorM14S1 {
       predP2,
       predP3,
     ];
+    this.windowHistory.push(measZ);
