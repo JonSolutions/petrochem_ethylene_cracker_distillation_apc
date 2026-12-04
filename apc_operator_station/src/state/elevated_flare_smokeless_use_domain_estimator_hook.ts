@@ -23,3 +23,9 @@ export interface FrontEndHydrogenationPacket {
   readonly net_heating_nhvcz_btu: number;
   readonly harmonicDistortion: number;
   readonly ambientStressFactor: number;
+  readonly redundantChannelHealthy: boolean;
+}
+
+export interface FrontEndHydrogenationEval {
+  readonly nodeId: string;
+  readonly epochMs: number;
