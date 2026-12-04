@@ -9,3 +9,5 @@ export type QuadraticDmcSolverOperationalRegime =
   | "COLD_STANDBY"
   | "PRE_START_CHECK"
   | "CLOSED_LOOP_NOMINAL"
+  | "HIGH_GRADIENT_DAMPING"
+  | "DEGRADED_FALLBACK"
