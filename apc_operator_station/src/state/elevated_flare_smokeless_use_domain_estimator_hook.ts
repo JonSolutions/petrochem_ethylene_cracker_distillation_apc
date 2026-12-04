@@ -15,3 +15,6 @@ export type FrontEndHydrogenationOperationalRegime =
 
 export interface FrontEndHydrogenationPacket {
   readonly packetId: string;
+  readonly facilityNodeId: string;
+  readonly epochMs: number;
+  readonly green_oil_selectivity_pct: number;
