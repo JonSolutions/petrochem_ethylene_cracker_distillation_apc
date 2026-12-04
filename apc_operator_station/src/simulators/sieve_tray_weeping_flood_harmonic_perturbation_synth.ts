@@ -213,3 +213,5 @@ export class ColdBoxTurboexpanderDeterministicSimulatorM14S1 {
   }
 }
 
+export class QuadraticDmcSolverDeterministicSimulatorM14S2 {
+  private readonly nodeId: string;
