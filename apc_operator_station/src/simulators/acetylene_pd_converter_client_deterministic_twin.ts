@@ -77,3 +77,7 @@ export class CentrifugalChargeCompDeterministicSimulatorM13S1 {
     if (!Number.isFinite(pkt.co2_h2s_slip_ppm)) return false;
     if (pkt.harmonicDistortion < 0 || pkt.harmonicDistortion > 1) return false;
     return pkt.ambientStressFactor > 0;
+  }
+
+  public stepFilter(pkt: CentrifugalChargeCompPacket): CentrifugalChargeCompEval {
+    this.processedFrames += 1;
