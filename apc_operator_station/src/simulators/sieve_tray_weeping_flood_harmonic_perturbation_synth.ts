@@ -32,3 +32,6 @@ export interface ColdBoxTurboexpanderEval {
   readonly posteriorEstimate: number;
   readonly posteriorVelocity: number;
   readonly innovationResidual: number;
+  readonly kalmanGain: number;
+  readonly mahalanobisDistance: number;
+  readonly helmholtzEnergy: number;
