@@ -71,3 +71,9 @@ export class CentrifugalChargeCompDeterministicSimulatorM13S1 {
 
   public validatePacket(pkt: CentrifugalChargeCompPacket): boolean {
     if (pkt.epochMs <= 0) return false;
+    if (!Number.isFinite(pkt.suction_surge_margin_pct)) return false;
+    if (!Number.isFinite(pkt.wash_oil_polymer_ppm)) return false;
+    if (!Number.isFinite(pkt.green_oil_selectivity_pct)) return false;
+    if (!Number.isFinite(pkt.co2_h2s_slip_ppm)) return false;
+    if (pkt.harmonicDistortion < 0 || pkt.harmonicDistortion > 1) return false;
+    return pkt.ambientStressFactor > 0;
