@@ -59,3 +59,15 @@ export class MillisecCrackingTubeDeterministicSimulatorM11S1 {
   private consecutiveFaults: number = 0;
   private processedFrames: number = 0;
   private activeRegime: MillisecCrackingTubeOperationalRegime = "COLD_STANDBY";
+
+  constructor(nodeId: string, dtSec: number = 0.005) {
+    this.nodeId = nodeId;
+    this.dtSec = Math.max(dtSec, 1e-5);
+    this.setpoint = 848.000000;
+    this.tolerance = 1.500000;
+    this.stateX = [848.000000, 0.0, 127.200000, 1.0];
+    this.covDiag = [1.500000, 0.750000, 1.200000, 0.01];
+  }
+
+  public validatePacket(pkt: MillisecCrackingTubePacket): boolean {
+    if (pkt.epochMs <= 0) return false;
