@@ -71,3 +71,4 @@ export class MillisecCrackingTubeDeterministicSimulatorM11S1 {
 
   public validatePacket(pkt: MillisecCrackingTubePacket): boolean {
     if (pkt.epochMs <= 0) return false;
+    if (!Number.isFinite(pkt.coil_outlet_cot_celsius)) return false;
