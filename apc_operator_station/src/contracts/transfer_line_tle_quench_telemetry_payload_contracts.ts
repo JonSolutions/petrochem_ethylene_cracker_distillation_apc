@@ -58,3 +58,4 @@ export class MillisecCrackingTubeDeterministicSimulatorM11S1 {
   private readonly innovationHistory: number[] = [];
   private consecutiveFaults: number = 0;
   private processedFrames: number = 0;
+  private activeRegime: MillisecCrackingTubeOperationalRegime = "COLD_STANDBY";
