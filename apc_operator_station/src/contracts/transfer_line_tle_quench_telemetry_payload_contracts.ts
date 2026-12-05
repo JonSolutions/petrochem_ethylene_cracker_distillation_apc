@@ -49,3 +49,7 @@ export const SECONDARY_LAW_COEFF_11: number = 7.85000000e+01;
 
 export class MillisecCrackingTubeDeterministicSimulatorM11S1 {
   private readonly nodeId: string;
+  private readonly dtSec: number;
+  private readonly setpoint: number;
+  private readonly tolerance: number;
+  private stateX: [number, number, number, number];
