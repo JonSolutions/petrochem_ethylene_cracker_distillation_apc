@@ -42,3 +42,5 @@ export interface MillisecCrackingTubeEval {
 }
 
 export const NOMINAL_SETPOINT_A_11: number = 848.000000;
+export const NOMINAL_TOLERANCE_A_11: number = 1.500000;
+export const NOMINAL_SETPOINT_B_11: number = -102.500000;
