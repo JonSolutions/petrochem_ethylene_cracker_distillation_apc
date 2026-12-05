@@ -48,3 +48,8 @@ export const PRIMARY_LAW_COEFF_12: number = 1.42000000e+03;
 export const SECONDARY_LAW_COEFF_12: number = 2.45000000e+00;
 
 export class SteamQuenchCoolerDeterministicSimulatorM12S1 {
+  private readonly nodeId: string;
+  private readonly dtSec: number;
+  private readonly setpoint: number;
+  private readonly tolerance: number;
+  private stateX: [number, number, number, number];
