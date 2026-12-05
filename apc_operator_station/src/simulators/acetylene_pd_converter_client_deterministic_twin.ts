@@ -191,3 +191,19 @@ export class CentrifugalChargeCompDeterministicSimulatorM13S1 {
   }
 
   public generateSyntheticStream(steps: number = 24): CentrifugalChargeCompEval[] {
+    const results: CentrifugalChargeCompEval[] = [];
+    const baseEpoch = 1763510000000;
+    for (let k = 0; k < steps; k += 1) {
+      const phase = k * 0.39;
+      const pkt: CentrifugalChargeCompPacket = {
+        packetId: `PETROCHE-${k + 1}`,
+        facilityNodeId: this.nodeId,
+        epochMs: baseEpoch + k * 25,
+        suction_surge_margin_pct: this.setpoint + Math.sin(phase) * this.tolerance * 0.8,
+        wash_oil_polymer_ppm: this.setpoint * 0.22 + 1.0 + 0.04 * Math.cos(phase),
+        green_oil_selectivity_pct: NOMINAL_SETPOINT_B_13 + Math.cos(phase) * 0.020000,
+        co2_h2s_slip_ppm: 0.850000 * (1 + 0.002 * Math.sin(phase)),
+        harmonicDistortion: 0.02 + 0.008 * Math.abs(Math.sin(phase)),
+        ambientStressFactor: 1.0 + 0.03 * Math.abs(Math.cos(phase)),
+        redundantChannelHealthy: true,
+      };
