@@ -278,3 +278,4 @@ export class QuadraticDmcSolverDeterministicSimulatorM14S2 {
     const measZ = pkt.overhead_ethylene_loss_ppm;
     const rNoise = Math.max(this.tolerance * (1 + pkt.harmonicDistortion), 1e-7);
     const innov = measZ - predX0;
+    const sCov = predP0 + rNoise;
