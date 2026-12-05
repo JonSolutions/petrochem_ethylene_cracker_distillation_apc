@@ -234,3 +234,11 @@ export class PolymerGradeRectifierDeterministicSimulatorM12S2 {
     this.stateX = [3.850000, 0.0, 0.577500, 1.0];
     this.covDiag = [0.050000, 0.025000, 0.040000, 0.01];
   }
+
+  public validatePacket(pkt: SteamQuenchCoolerPacket): boolean {
+    if (pkt.epochMs <= 0) return false;
+    if (!Number.isFinite(pkt.tle_fouling_dp_bar)) return false;
+    if (!Number.isFinite(pkt.decoke_run_length_days)) return false;
+    if (!Number.isFinite(pkt.reflux_to_feed_ratio)) return false;
+    if (!Number.isFinite(pkt.percent_jet_flood)) return false;
+    if (pkt.harmonicDistortion < 0 || pkt.harmonicDistortion > 1) return false;
