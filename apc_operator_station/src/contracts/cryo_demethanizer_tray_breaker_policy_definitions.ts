@@ -76,3 +76,10 @@ export class SteamQuenchCoolerDeterministicSimulatorM12S1 {
     if (!Number.isFinite(pkt.reflux_to_feed_ratio)) return false;
     if (!Number.isFinite(pkt.percent_jet_flood)) return false;
     if (pkt.harmonicDistortion < 0 || pkt.harmonicDistortion > 1) return false;
+    return pkt.ambientStressFactor > 0;
+  }
+
+  public stepFilter(pkt: SteamQuenchCoolerPacket): SteamQuenchCoolerEval {
+    this.processedFrames += 1;
+    if (!this.validatePacket(pkt)) {
+      this.consecutiveFaults += 1;
