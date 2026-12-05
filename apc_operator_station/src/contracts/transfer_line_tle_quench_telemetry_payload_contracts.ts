@@ -37,3 +37,8 @@ export interface MillisecCrackingTubeEval {
   readonly helmholtzEnergy: number;
   readonly controlActuationEffort: number;
   readonly allanVariance: number;
+  readonly activeRegime: MillisecCrackingTubeOperationalRegime;
+  readonly interlockTripped: boolean;
+}
+
+export const NOMINAL_SETPOINT_A_11: number = 848.000000;
