@@ -118,3 +118,9 @@ export class SteamQuenchCoolerDeterministicSimulatorM12S1 {
     this.stateX = [predX0 + k0 * innov, predX1 + k1 * innov, predX2, predX3];
     this.covDiag = [
       Math.max((1 - k0) * predP0, 1e-12),
+      Math.max((1 - 0.25 * k1) * predP1, 1e-12),
+      predP2,
+      predP3,
+    ];
+    this.windowHistory.push(measZ);
+    if (this.windowHistory.length > 128) this.windowHistory.shift();
