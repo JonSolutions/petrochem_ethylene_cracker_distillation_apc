@@ -211,3 +211,10 @@ export class SteamQuenchCoolerDeterministicSimulatorM12S1 {
     }
     return results;
   }
+}
+
+export class PolymerGradeRectifierDeterministicSimulatorM12S2 {
+  private readonly nodeId: string;
+  private readonly dtSec: number;
+  private readonly setpoint: number;
+  private readonly tolerance: number;
