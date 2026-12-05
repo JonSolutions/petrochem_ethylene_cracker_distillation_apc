@@ -242,3 +242,4 @@ export class PolymerGradeRectifierDeterministicSimulatorM12S2 {
     if (!Number.isFinite(pkt.reflux_to_feed_ratio)) return false;
     if (!Number.isFinite(pkt.percent_jet_flood)) return false;
     if (pkt.harmonicDistortion < 0 || pkt.harmonicDistortion > 1) return false;
+    return pkt.ambientStressFactor > 0;
