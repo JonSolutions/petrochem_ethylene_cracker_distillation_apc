@@ -322,3 +322,7 @@ export class FrontEndHydrogenationDeterministicSimulatorM13S2 {
       this.activeRegime = "HIGH_GRADIENT_DAMPING";
     } else {
       this.consecutiveFaults = 0;
+      this.activeRegime = "CLOSED_LOOP_NOMINAL";
+    }
+  }
+
