@@ -325,3 +325,5 @@ export class QuadraticDmcSolverDeterministicSimulatorM14S2 {
       this.activeRegime = "CLOSED_LOOP_NOMINAL";
     }
   }
+
+  public computeHelmholtzEnergy(pkt: ColdBoxTurboexpanderPacket): number {
