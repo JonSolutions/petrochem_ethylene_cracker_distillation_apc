@@ -230,3 +230,15 @@ export class QuadraticDmcSolverDeterministicSimulatorM14S2 {
     this.nodeId = nodeId;
     this.dtSec = Math.max(dtSec, 1e-5);
     this.setpoint = 1420.000000;
+    this.tolerance = 18.000000;
+    this.stateX = [1420.000000, 0.0, 213.000000, 1.0];
+    this.covDiag = [18.000000, 9.000000, 14.400000, 0.01];
+  }
+
+  public validatePacket(pkt: ColdBoxTurboexpanderPacket): boolean {
+    if (pkt.epochMs <= 0) return false;
+    if (!Number.isFinite(pkt.overhead_ethylene_loss_ppm)) return false;
+    if (!Number.isFinite(pkt.joule_thomson_reflux_c)) return false;
+    if (!Number.isFinite(pkt.steady_state_lp_shadow_usd)) return false;
+    if (!Number.isFinite(pkt.moisture_breakthrough_ppm)) return false;
+    if (pkt.harmonicDistortion < 0 || pkt.harmonicDistortion > 1) return false;
