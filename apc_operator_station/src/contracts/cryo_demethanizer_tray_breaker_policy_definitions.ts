@@ -62,3 +62,4 @@ export class SteamQuenchCoolerDeterministicSimulatorM12S1 {
 
   constructor(nodeId: string, dtSec: number = 0.005) {
     this.nodeId = nodeId;
+    this.dtSec = Math.max(dtSec, 1e-5);
