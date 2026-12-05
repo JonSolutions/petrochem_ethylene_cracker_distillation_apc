@@ -395,3 +395,8 @@ export class Zeolite3ADehydratorDeterministicSimulatorM14S3 {
   constructor(nodeId: string, dtSec: number = 0.005) {
     this.nodeId = nodeId;
     this.dtSec = Math.max(dtSec, 1e-5);
+    this.setpoint = 0.150000;
+    this.tolerance = 0.005000;
+    this.stateX = [0.150000, 0.0, 0.022500, 1.0];
+    this.covDiag = [0.005000, 0.002500, 0.004000, 0.01];
+  }
