@@ -46,3 +46,7 @@ export const NOMINAL_TOLERANCE_A_17: number = 18.000000;
 export const NOMINAL_SETPOINT_B_17: number = 0.150000;
 export const PRIMARY_LAW_COEFF_17: number = 7.85000000e+01;
 export const SECONDARY_LAW_COEFF_17: number = 8.40000000e+01;
+
+export class QuadraticDmcSolverDeterministicSimulatorM17S1 {
+  private readonly nodeId: string;
+  private readonly dtSec: number;
