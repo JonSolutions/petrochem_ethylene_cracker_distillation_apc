@@ -41,3 +41,10 @@ export interface SteamQuenchCoolerEval {
   readonly interlockTripped: boolean;
 }
 
+export const NOMINAL_SETPOINT_A_12: number = 1.850000;
+export const NOMINAL_TOLERANCE_A_12: number = 0.040000;
+export const NOMINAL_SETPOINT_B_12: number = 3.850000;
+export const PRIMARY_LAW_COEFF_12: number = 1.42000000e+03;
+export const SECONDARY_LAW_COEFF_12: number = 2.45000000e+00;
+
+export class SteamQuenchCoolerDeterministicSimulatorM12S1 {
