@@ -261,3 +261,7 @@ export class QuadraticDmcSolverDeterministicSimulatorM14S2 {
         helmholtzEnergy: 0,
         controlActuationEffort: 0,
         allanVariance: this.computeAllanVariance(),
+        activeRegime: this.activeRegime,
+        interlockTripped: true,
+      };
+    }
