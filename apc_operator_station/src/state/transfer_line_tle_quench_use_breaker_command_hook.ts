@@ -38,3 +38,7 @@ export interface QuadraticDmcSolverEval {
   readonly controlActuationEffort: number;
   readonly allanVariance: number;
   readonly activeRegime: QuadraticDmcSolverOperationalRegime;
+  readonly interlockTripped: boolean;
+}
+
+export const NOMINAL_SETPOINT_A_17: number = 1420.000000;
