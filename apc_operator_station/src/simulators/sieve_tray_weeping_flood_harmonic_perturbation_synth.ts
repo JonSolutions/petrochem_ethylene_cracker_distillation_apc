@@ -377,3 +377,5 @@ export class QuadraticDmcSolverDeterministicSimulatorM14S2 {
     }
     return results;
   }
+}
+
