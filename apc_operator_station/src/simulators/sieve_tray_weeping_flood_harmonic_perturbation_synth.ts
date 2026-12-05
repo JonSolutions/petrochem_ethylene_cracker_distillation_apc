@@ -361,3 +361,15 @@ export class QuadraticDmcSolverDeterministicSimulatorM14S2 {
     const baseEpoch = 1763510000000;
     for (let k = 0; k < steps; k += 1) {
       const phase = k * 0.39;
+      const pkt: ColdBoxTurboexpanderPacket = {
+        packetId: `PETROCHE-${k + 1}`,
+        facilityNodeId: this.nodeId,
+        epochMs: baseEpoch + k * 25,
+        overhead_ethylene_loss_ppm: this.setpoint + Math.sin(phase) * this.tolerance * 0.8,
+        joule_thomson_reflux_c: this.setpoint * 0.22 + 1.0 + 0.04 * Math.cos(phase),
+        steady_state_lp_shadow_usd: NOMINAL_SETPOINT_B_14 + Math.cos(phase) * 18.000000,
+        moisture_breakthrough_ppm: 0.150000 * (1 + 0.002 * Math.sin(phase)),
+        harmonicDistortion: 0.02 + 0.008 * Math.abs(Math.sin(phase)),
+        ambientStressFactor: 1.0 + 0.03 * Math.abs(Math.cos(phase)),
+        redundantChannelHealthy: true,
+      };
