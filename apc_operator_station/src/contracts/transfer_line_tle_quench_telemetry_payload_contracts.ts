@@ -44,3 +44,8 @@ export interface MillisecCrackingTubeEval {
 export const NOMINAL_SETPOINT_A_11: number = 848.000000;
 export const NOMINAL_TOLERANCE_A_11: number = 1.500000;
 export const NOMINAL_SETPOINT_B_11: number = -102.500000;
+export const PRIMARY_LAW_COEFF_11: number = 8.40000000e+01;
+export const SECONDARY_LAW_COEFF_11: number = 7.85000000e+01;
+
+export class MillisecCrackingTubeDeterministicSimulatorM11S1 {
+  private readonly nodeId: string;
