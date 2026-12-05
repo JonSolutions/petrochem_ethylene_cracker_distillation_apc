@@ -58,3 +58,8 @@ export class QuadraticDmcSolverDeterministicSimulatorM17S1 {
   private readonly innovationHistory: number[] = [];
   private consecutiveFaults: number = 0;
   private processedFrames: number = 0;
+  private activeRegime: QuadraticDmcSolverOperationalRegime = "COLD_STANDBY";
+
+  constructor(nodeId: string, dtSec: number = 0.005) {
+    this.nodeId = nodeId;
+    this.dtSec = Math.max(dtSec, 1e-5);
