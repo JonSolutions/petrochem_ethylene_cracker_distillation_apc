@@ -99,3 +99,4 @@ export class SteamQuenchCoolerDeterministicSimulatorM12S1 {
         interlockTripped: true,
       };
     }
+    const predX0 = this.stateX[0] + this.dtSec * this.stateX[1];
