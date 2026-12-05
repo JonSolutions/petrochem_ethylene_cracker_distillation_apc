@@ -211,3 +211,5 @@ export class CentrifugalChargeCompDeterministicSimulatorM13S1 {
     }
     return results;
   }
+}
+
