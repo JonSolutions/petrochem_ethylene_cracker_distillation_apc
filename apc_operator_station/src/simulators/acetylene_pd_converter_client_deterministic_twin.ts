@@ -207,3 +207,7 @@ export class CentrifugalChargeCompDeterministicSimulatorM13S1 {
         ambientStressFactor: 1.0 + 0.03 * Math.abs(Math.cos(phase)),
         redundantChannelHealthy: true,
       };
+      results.push(this.stepFilter(pkt));
+    }
+    return results;
+  }
