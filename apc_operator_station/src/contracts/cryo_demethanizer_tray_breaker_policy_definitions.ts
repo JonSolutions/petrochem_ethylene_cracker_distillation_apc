@@ -63,3 +63,9 @@ export class SteamQuenchCoolerDeterministicSimulatorM12S1 {
   constructor(nodeId: string, dtSec: number = 0.005) {
     this.nodeId = nodeId;
     this.dtSec = Math.max(dtSec, 1e-5);
+    this.setpoint = 1.850000;
+    this.tolerance = 0.040000;
+    this.stateX = [1.850000, 0.0, 0.277500, 1.0];
+    this.covDiag = [0.040000, 0.020000, 0.032000, 0.01];
+  }
+
