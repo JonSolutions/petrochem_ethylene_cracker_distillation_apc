@@ -69,3 +69,5 @@ export class SteamQuenchCoolerDeterministicSimulatorM12S1 {
     this.covDiag = [0.040000, 0.020000, 0.032000, 0.01];
   }
 
+  public validatePacket(pkt: SteamQuenchCoolerPacket): boolean {
+    if (pkt.epochMs <= 0) return false;
