@@ -50,3 +50,8 @@ export const SECONDARY_LAW_COEFF_17: number = 8.40000000e+01;
 export class QuadraticDmcSolverDeterministicSimulatorM17S1 {
   private readonly nodeId: string;
   private readonly dtSec: number;
+  private readonly setpoint: number;
+  private readonly tolerance: number;
+  private stateX: [number, number, number, number];
+  private covDiag: [number, number, number, number];
+  private readonly windowHistory: number[] = [];
