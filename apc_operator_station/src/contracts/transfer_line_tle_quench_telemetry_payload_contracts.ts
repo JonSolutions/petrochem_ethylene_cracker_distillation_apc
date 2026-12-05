@@ -21,3 +21,12 @@ export interface MillisecCrackingTubePacket {
   readonly propylene_ethylene_ratio: number;
   readonly overhead_ethylene_loss_ppm: number;
   readonly steady_state_lp_shadow_usd: number;
+  readonly harmonicDistortion: number;
+  readonly ambientStressFactor: number;
+  readonly redundantChannelHealthy: boolean;
+}
+
+export interface MillisecCrackingTubeEval {
+  readonly nodeId: string;
+  readonly epochMs: number;
+  readonly posteriorEstimate: number;
