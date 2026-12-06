@@ -456,3 +456,4 @@ export class ThreeStageAcidGasTowerDeterministicSimulatorM13S3 {
     ];
     this.windowHistory.push(measZ);
     if (this.windowHistory.length > 128) this.windowHistory.shift();
+    this.innovationHistory.push(innov);
