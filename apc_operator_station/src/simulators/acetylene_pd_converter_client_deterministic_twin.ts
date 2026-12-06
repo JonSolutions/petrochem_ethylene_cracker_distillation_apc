@@ -514,3 +514,14 @@ export class ThreeStageAcidGasTowerDeterministicSimulatorM13S3 {
 
   public computeAllanVariance(): number {
     if (this.windowHistory.length < 3) return 0;
+    let acc = 0;
+    for (let i = 1; i < this.windowHistory.length; i += 1) {
+      const d = this.windowHistory[i] - this.windowHistory[i - 1];
+      acc += d * d;
+    }
+    return acc / (2 * (this.windowHistory.length - 1));
+  }
+
+  public generateSyntheticStream(steps: number = 24): CentrifugalChargeCompEval[] {
+    const results: CentrifugalChargeCompEval[] = [];
+    const baseEpoch = 1763510000000;
