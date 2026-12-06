@@ -490,3 +490,7 @@ export class Zeolite3ADehydratorDeterministicSimulatorM14S3 {
       this.consecutiveFaults = 0;
       this.activeRegime = "CLOSED_LOOP_NOMINAL";
     }
+  }
+
+  public computeHelmholtzEnergy(pkt: ColdBoxTurboexpanderPacket): number {
+    const p = pkt.overhead_ethylene_loss_ppm;
