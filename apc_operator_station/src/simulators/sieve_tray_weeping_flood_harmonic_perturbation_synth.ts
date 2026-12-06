@@ -475,3 +475,10 @@ export class Zeolite3ADehydratorDeterministicSimulatorM14S3 {
       allanVariance: Number(this.computeAllanVariance().toFixed(8)),
       activeRegime: this.activeRegime,
       interlockTripped: this.activeRegime === "INTERLOCK_SCRAM_LATCHED",
+    };
+  }
+
+  private updateRegime(mDist: number, healthy: boolean): void {
+    if (!healthy || mDist > 6.0) {
+      this.consecutiveFaults += 1;
+      this.activeRegime =
