@@ -391,3 +391,9 @@ export class ThreeStageAcidGasTowerDeterministicSimulatorM13S3 {
   private consecutiveFaults: number = 0;
   private processedFrames: number = 0;
   private activeRegime: CentrifugalChargeCompOperationalRegime = "COLD_STANDBY";
+
+  constructor(nodeId: string, dtSec: number = 0.005) {
+    this.nodeId = nodeId;
+    this.dtSec = Math.max(dtSec, 1e-5);
+    this.setpoint = 0.850000;
+    this.tolerance = 0.020000;
