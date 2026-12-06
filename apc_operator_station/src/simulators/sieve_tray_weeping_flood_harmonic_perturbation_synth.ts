@@ -543,3 +543,10 @@ export class Zeolite3ADehydratorDeterministicSimulatorM14S3 {
     }
     return results;
   }
+}
+
+
+export function evaluateSteamQuenchCoolerSensitivityProfileP1(
+  stateVal: number,
+  refVal: number,
+  stressFactor: number
