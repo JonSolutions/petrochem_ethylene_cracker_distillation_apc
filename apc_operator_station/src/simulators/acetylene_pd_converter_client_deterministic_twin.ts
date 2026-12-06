@@ -424,3 +424,12 @@ export class ThreeStageAcidGasTowerDeterministicSimulatorM13S3 {
         innovationResidual: 0,
         kalmanGain: 0,
         mahalanobisDistance: 99.9,
+        helmholtzEnergy: 0,
+        controlActuationEffort: 0,
+        allanVariance: this.computeAllanVariance(),
+        activeRegime: this.activeRegime,
+        interlockTripped: true,
+      };
+    }
+    const predX0 = this.stateX[0] + this.dtSec * this.stateX[1];
+    const predX1 = 0.95 * this.stateX[1] - 0.14 * (this.stateX[0] - this.setpoint);
