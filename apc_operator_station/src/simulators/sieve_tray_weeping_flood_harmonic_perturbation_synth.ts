@@ -489,3 +489,4 @@ export class Zeolite3ADehydratorDeterministicSimulatorM14S3 {
     } else {
       this.consecutiveFaults = 0;
       this.activeRegime = "CLOSED_LOOP_NOMINAL";
+    }
