@@ -130,3 +130,8 @@ export class QuadraticDmcSolverDeterministicSimulatorM17S1 {
     this.updateRegime(mDist, pkt.redundantChannelHealthy);
     const energy = this.computeHelmholtzEnergy(pkt);
     const effort = this.computeControlActuation();
+    return {
+      nodeId: this.nodeId,
+      epochMs: pkt.epochMs,
+      posteriorEstimate: Number(this.stateX[0].toFixed(7)),
+      posteriorVelocity: Number(this.stateX[1].toFixed(7)),
