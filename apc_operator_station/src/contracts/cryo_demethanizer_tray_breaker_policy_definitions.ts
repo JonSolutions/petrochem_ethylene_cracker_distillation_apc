@@ -324,3 +324,10 @@ export class PolymerGradeRectifierDeterministicSimulatorM12S2 {
       this.consecutiveFaults = 0;
       this.activeRegime = "CLOSED_LOOP_NOMINAL";
     }
+  }
+
+  public computeHelmholtzEnergy(pkt: SteamQuenchCoolerPacket): number {
+    const p = pkt.tle_fouling_dp_bar;
+    const s = pkt.decoke_run_length_days;
+    const c = pkt.reflux_to_feed_ratio;
+    const normP = p / Math.max(Math.abs(this.setpoint), 1e-9);
