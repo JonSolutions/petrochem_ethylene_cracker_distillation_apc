@@ -494,3 +494,4 @@ export class Zeolite3ADehydratorDeterministicSimulatorM14S3 {
 
   public computeHelmholtzEnergy(pkt: ColdBoxTurboexpanderPacket): number {
     const p = pkt.overhead_ethylene_loss_ppm;
+    const s = pkt.joule_thomson_reflux_c;
