@@ -163,3 +163,7 @@ export class MillisecCrackingTubeDeterministicSimulatorM11S1 {
   public computeHelmholtzEnergy(pkt: MillisecCrackingTubePacket): number {
     const p = pkt.coil_outlet_cot_celsius;
     const s = pkt.propylene_ethylene_ratio;
+    const c = pkt.overhead_ethylene_loss_ppm;
+    const normP = p / Math.max(Math.abs(this.setpoint), 1e-9);
+    const nl = Math.tanh(normP - 1.0);
+    const diff = p - this.setpoint;
