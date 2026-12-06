@@ -400,3 +400,14 @@ export class Zeolite3ADehydratorDeterministicSimulatorM14S3 {
     this.stateX = [0.150000, 0.0, 0.022500, 1.0];
     this.covDiag = [0.005000, 0.002500, 0.004000, 0.01];
   }
+
+  public validatePacket(pkt: ColdBoxTurboexpanderPacket): boolean {
+    if (pkt.epochMs <= 0) return false;
+    if (!Number.isFinite(pkt.overhead_ethylene_loss_ppm)) return false;
+    if (!Number.isFinite(pkt.joule_thomson_reflux_c)) return false;
+    if (!Number.isFinite(pkt.steady_state_lp_shadow_usd)) return false;
+    if (!Number.isFinite(pkt.moisture_breakthrough_ppm)) return false;
+    if (pkt.harmonicDistortion < 0 || pkt.harmonicDistortion > 1) return false;
+    return pkt.ambientStressFactor > 0;
+  }
+
