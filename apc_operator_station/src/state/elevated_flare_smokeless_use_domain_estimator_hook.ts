@@ -36,3 +36,14 @@ export interface FrontEndHydrogenationEval {
   readonly mahalanobisDistance: number;
   readonly helmholtzEnergy: number;
   readonly controlActuationEffort: number;
+  readonly allanVariance: number;
+  readonly activeRegime: FrontEndHydrogenationOperationalRegime;
+  readonly interlockTripped: boolean;
+}
+
+export const NOMINAL_SETPOINT_A_16: number = 1.200000;
+export const NOMINAL_TOLERANCE_A_16: number = 0.020000;
+export const NOMINAL_SETPOINT_B_16: number = 0.850000;
+export const PRIMARY_LAW_COEFF_16: number = 1.42000000e+03;
+export const SECONDARY_LAW_COEFF_16: number = 2.45000000e+00;
+
