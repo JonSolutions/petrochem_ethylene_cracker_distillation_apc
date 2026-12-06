@@ -74,3 +74,10 @@ export class QuadraticDmcSolverDeterministicSimulatorM17S1 {
     if (!Number.isFinite(pkt.steady_state_lp_shadow_usd)) return false;
     if (!Number.isFinite(pkt.mv_move_suppression)) return false;
     if (!Number.isFinite(pkt.moisture_breakthrough_ppm)) return false;
+    if (!Number.isFinite(pkt.coil_outlet_cot_celsius)) return false;
+    if (pkt.harmonicDistortion < 0 || pkt.harmonicDistortion > 1) return false;
+    return pkt.ambientStressFactor > 0;
+  }
+
+  public stepFilter(pkt: QuadraticDmcSolverPacket): QuadraticDmcSolverEval {
+    this.processedFrames += 1;
