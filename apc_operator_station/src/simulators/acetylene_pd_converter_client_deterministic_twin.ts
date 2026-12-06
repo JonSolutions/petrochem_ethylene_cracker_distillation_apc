@@ -397,3 +397,4 @@ export class ThreeStageAcidGasTowerDeterministicSimulatorM13S3 {
     this.dtSec = Math.max(dtSec, 1e-5);
     this.setpoint = 0.850000;
     this.tolerance = 0.020000;
+    this.stateX = [0.850000, 0.0, 0.127500, 1.0];
