@@ -47,3 +47,10 @@ export const NOMINAL_SETPOINT_B_16: number = 0.850000;
 export const PRIMARY_LAW_COEFF_16: number = 1.42000000e+03;
 export const SECONDARY_LAW_COEFF_16: number = 2.45000000e+00;
 
+export class FrontEndHydrogenationDeterministicSimulatorM16S1 {
+  private readonly nodeId: string;
+  private readonly dtSec: number;
+  private readonly setpoint: number;
+  private readonly tolerance: number;
+  private stateX: [number, number, number, number];
+  private covDiag: [number, number, number, number];
