@@ -81,3 +81,5 @@ export class QuadraticDmcSolverDeterministicSimulatorM17S1 {
 
   public stepFilter(pkt: QuadraticDmcSolverPacket): QuadraticDmcSolverEval {
     this.processedFrames += 1;
+    if (!this.validatePacket(pkt)) {
+      this.consecutiveFaults += 1;
