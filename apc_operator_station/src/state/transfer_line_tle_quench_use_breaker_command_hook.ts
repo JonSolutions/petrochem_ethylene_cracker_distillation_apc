@@ -63,3 +63,13 @@ export class QuadraticDmcSolverDeterministicSimulatorM17S1 {
   constructor(nodeId: string, dtSec: number = 0.005) {
     this.nodeId = nodeId;
     this.dtSec = Math.max(dtSec, 1e-5);
+    this.setpoint = 1420.000000;
+    this.tolerance = 18.000000;
+    this.stateX = [1420.000000, 0.0, 213.000000, 1.0];
+    this.covDiag = [18.000000, 9.000000, 14.400000, 0.01];
+  }
+
+  public validatePacket(pkt: QuadraticDmcSolverPacket): boolean {
+    if (pkt.epochMs <= 0) return false;
+    if (!Number.isFinite(pkt.steady_state_lp_shadow_usd)) return false;
+    if (!Number.isFinite(pkt.mv_move_suppression)) return false;
