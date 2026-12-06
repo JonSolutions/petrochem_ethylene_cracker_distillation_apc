@@ -497,3 +497,6 @@ export class ThreeStageAcidGasTowerDeterministicSimulatorM13S3 {
     const s = pkt.wash_oil_polymer_ppm;
     const c = pkt.green_oil_selectivity_pct;
     const normP = p / Math.max(Math.abs(this.setpoint), 1e-9);
+    const nl = Math.tanh(normP - 1.0);
+    const diff = p - this.setpoint;
+    return 0.5 * diff * diff + 0.18 * c * nl + PRIMARY_LAW_COEFF_13 * s * s;
