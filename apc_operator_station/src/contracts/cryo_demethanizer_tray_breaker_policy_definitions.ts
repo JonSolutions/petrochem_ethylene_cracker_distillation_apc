@@ -264,3 +264,4 @@ export class PolymerGradeRectifierDeterministicSimulatorM12S2 {
         activeRegime: this.activeRegime,
         interlockTripped: true,
       };
+    }
