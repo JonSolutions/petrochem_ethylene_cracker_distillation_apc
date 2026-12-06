@@ -319,3 +319,8 @@ export class PolymerGradeRectifierDeterministicSimulatorM12S2 {
         this.consecutiveFaults >= 3 ? "INTERLOCK_SCRAM_LATCHED" : "HIGH_GRADIENT_DAMPING";
     } else if (mDist > 3.0) {
       this.consecutiveFaults = Math.max(0, this.consecutiveFaults - 1);
+      this.activeRegime = "HIGH_GRADIENT_DAMPING";
+    } else {
+      this.consecutiveFaults = 0;
+      this.activeRegime = "CLOSED_LOOP_NOMINAL";
+    }
