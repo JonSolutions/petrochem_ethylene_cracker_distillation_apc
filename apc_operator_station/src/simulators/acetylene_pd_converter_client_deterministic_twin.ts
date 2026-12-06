@@ -492,3 +492,8 @@ export class ThreeStageAcidGasTowerDeterministicSimulatorM13S3 {
     }
   }
 
+  public computeHelmholtzEnergy(pkt: CentrifugalChargeCompPacket): number {
+    const p = pkt.suction_surge_margin_pct;
+    const s = pkt.wash_oil_polymer_ppm;
+    const c = pkt.green_oil_selectivity_pct;
+    const normP = p / Math.max(Math.abs(this.setpoint), 1e-9);
