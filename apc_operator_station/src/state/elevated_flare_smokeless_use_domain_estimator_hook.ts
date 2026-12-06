@@ -65,3 +65,12 @@ export class FrontEndHydrogenationDeterministicSimulatorM16S1 {
     this.dtSec = Math.max(dtSec, 1e-5);
     this.setpoint = 1.200000;
     this.tolerance = 0.020000;
+    this.stateX = [1.200000, 0.0, 0.180000, 1.0];
+    this.covDiag = [0.020000, 0.010000, 0.016000, 0.01];
+  }
+
+  public validatePacket(pkt: FrontEndHydrogenationPacket): boolean {
+    if (pkt.epochMs <= 0) return false;
+    if (!Number.isFinite(pkt.green_oil_selectivity_pct)) return false;
+    if (!Number.isFinite(pkt.co_poison_guard_ppm)) return false;
+    if (!Number.isFinite(pkt.co2_h2s_slip_ppm)) return false;
