@@ -64,3 +64,4 @@ export class FrontEndHydrogenationDeterministicSimulatorM16S1 {
     this.nodeId = nodeId;
     this.dtSec = Math.max(dtSec, 1e-5);
     this.setpoint = 1.200000;
+    this.tolerance = 0.020000;
