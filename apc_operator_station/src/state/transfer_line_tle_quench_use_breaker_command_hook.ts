@@ -73,3 +73,4 @@ export class QuadraticDmcSolverDeterministicSimulatorM17S1 {
     if (pkt.epochMs <= 0) return false;
     if (!Number.isFinite(pkt.steady_state_lp_shadow_usd)) return false;
     if (!Number.isFinite(pkt.mv_move_suppression)) return false;
+    if (!Number.isFinite(pkt.moisture_breakthrough_ppm)) return false;
