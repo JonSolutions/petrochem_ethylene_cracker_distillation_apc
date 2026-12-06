@@ -527,3 +527,6 @@ export class ThreeStageAcidGasTowerDeterministicSimulatorM13S3 {
     const baseEpoch = 1763510000000;
     for (let k = 0; k < steps; k += 1) {
       const phase = k * 0.39;
+      const pkt: CentrifugalChargeCompPacket = {
+        packetId: `PETROCHE-${k + 1}`,
+        facilityNodeId: this.nodeId,
