@@ -195,3 +195,6 @@ export class MillisecCrackingTubeDeterministicSimulatorM11S1 {
     const baseEpoch = 1763510000000;
     for (let k = 0; k < steps; k += 1) {
       const phase = k * 0.39;
+      const pkt: MillisecCrackingTubePacket = {
+        packetId: `PETROCHE-${k + 1}`,
+        facilityNodeId: this.nodeId,
