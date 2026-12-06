@@ -122,3 +122,11 @@ export class QuadraticDmcSolverDeterministicSimulatorM17S1 {
       predP2,
       predP3,
     ];
+    this.windowHistory.push(measZ);
+    if (this.windowHistory.length > 128) this.windowHistory.shift();
+    this.innovationHistory.push(innov);
+    if (this.innovationHistory.length > 128) this.innovationHistory.shift();
+    const mDist = Math.sqrt((innov * innov) / Math.max(sCov, 1e-12));
+    this.updateRegime(mDist, pkt.redundantChannelHealthy);
+    const energy = this.computeHelmholtzEnergy(pkt);
+    const effort = this.computeControlActuation();
