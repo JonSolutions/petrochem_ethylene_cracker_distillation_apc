@@ -385,3 +385,6 @@ export class ThreeStageAcidGasTowerDeterministicSimulatorM13S3 {
   private readonly setpoint: number;
   private readonly tolerance: number;
   private stateX: [number, number, number, number];
+  private covDiag: [number, number, number, number];
+  private readonly windowHistory: number[] = [];
+  private readonly innovationHistory: number[] = [];
