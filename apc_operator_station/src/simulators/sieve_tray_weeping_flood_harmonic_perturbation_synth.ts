@@ -524,3 +524,6 @@ export class Zeolite3ADehydratorDeterministicSimulatorM14S3 {
 
   public generateSyntheticStream(steps: number = 24): ColdBoxTurboexpanderEval[] {
     const results: ColdBoxTurboexpanderEval[] = [];
+    const baseEpoch = 1763510000000;
+    for (let k = 0; k < steps; k += 1) {
+      const phase = k * 0.39;
