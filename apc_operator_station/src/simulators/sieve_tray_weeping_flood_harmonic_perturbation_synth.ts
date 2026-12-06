@@ -442,3 +442,5 @@ export class Zeolite3ADehydratorDeterministicSimulatorM14S3 {
     const predP2 = this.covDiag[2] * 0.95 + qNoise;
     const predP3 = this.covDiag[3] * 0.98 + qNoise * 0.1;
     const measZ = pkt.overhead_ethylene_loss_ppm;
+    const rNoise = Math.max(this.tolerance * (1 + pkt.harmonicDistortion), 1e-7);
+    const innov = measZ - predX0;
