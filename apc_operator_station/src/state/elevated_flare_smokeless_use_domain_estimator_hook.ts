@@ -54,3 +54,4 @@ export class FrontEndHydrogenationDeterministicSimulatorM16S1 {
   private readonly tolerance: number;
   private stateX: [number, number, number, number];
   private covDiag: [number, number, number, number];
+  private readonly windowHistory: number[] = [];
