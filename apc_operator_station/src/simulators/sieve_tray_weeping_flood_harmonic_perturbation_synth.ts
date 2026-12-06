@@ -411,3 +411,5 @@ export class Zeolite3ADehydratorDeterministicSimulatorM14S3 {
     return pkt.ambientStressFactor > 0;
   }
 
+  public stepFilter(pkt: ColdBoxTurboexpanderPacket): ColdBoxTurboexpanderEval {
+    this.processedFrames += 1;
