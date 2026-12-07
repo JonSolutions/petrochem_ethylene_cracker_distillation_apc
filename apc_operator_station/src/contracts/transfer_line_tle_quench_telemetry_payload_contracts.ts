@@ -239,3 +239,8 @@ export class ColdBoxTurboexpanderDeterministicSimulatorM11S2 {
     if (pkt.epochMs <= 0) return false;
     if (!Number.isFinite(pkt.coil_outlet_cot_celsius)) return false;
     if (!Number.isFinite(pkt.propylene_ethylene_ratio)) return false;
+    if (!Number.isFinite(pkt.overhead_ethylene_loss_ppm)) return false;
+    if (!Number.isFinite(pkt.steady_state_lp_shadow_usd)) return false;
+    if (pkt.harmonicDistortion < 0 || pkt.harmonicDistortion > 1) return false;
+    return pkt.ambientStressFactor > 0;
+  }
