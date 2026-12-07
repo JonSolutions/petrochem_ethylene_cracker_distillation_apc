@@ -664,3 +664,4 @@ export function evaluateFairJetFloodingMonitorSensitivityProfileP7(
     stabilityMargin: Number(stabilityMargin.toFixed(7)),
   };
 }
+
