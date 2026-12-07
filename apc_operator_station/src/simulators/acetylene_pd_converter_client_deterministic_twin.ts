@@ -582,3 +582,5 @@ export function evaluateCentrifugalChargeCompSensitivityProfileP2(
 
 export function evaluateColdBoxTurboexpanderSensitivityProfileP3(
   stateVal: number,
+  refVal: number,
+  stressFactor: number
