@@ -665,3 +665,7 @@ export function evaluateFairJetFloodingMonitorSensitivityProfileP7(
   };
 }
 
+export function evaluateThreeStageAcidGasTowerSensitivityProfileP8(
+  stateVal: number,
+  refVal: number,
+  stressFactor: number
