@@ -275,3 +275,9 @@ export class ColdBoxTurboexpanderDeterministicSimulatorM11S2 {
     const predP1 = this.covDiag[1] * 0.94 + qNoise;
     const predP2 = this.covDiag[2] * 0.95 + qNoise;
     const predP3 = this.covDiag[3] * 0.98 + qNoise * 0.1;
+    const measZ = pkt.coil_outlet_cot_celsius;
+    const rNoise = Math.max(this.tolerance * (1 + pkt.harmonicDistortion), 1e-7);
+    const innov = measZ - predX0;
+    const sCov = predP0 + rNoise;
+    const k0 = predP0 / sCov;
+    const k1 = (0.25 * predP1) / sCov;
