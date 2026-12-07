@@ -361,3 +361,28 @@ export class PolymerGradeRectifierDeterministicSimulatorM12S2 {
     const baseEpoch = 1763510000000;
     for (let k = 0; k < steps; k += 1) {
       const phase = k * 0.39;
+      const pkt: SteamQuenchCoolerPacket = {
+        packetId: `PETROCHE-${k + 1}`,
+        facilityNodeId: this.nodeId,
+        epochMs: baseEpoch + k * 25,
+        tle_fouling_dp_bar: this.setpoint + Math.sin(phase) * this.tolerance * 0.8,
+        decoke_run_length_days: this.setpoint * 0.22 + 1.0 + 0.04 * Math.cos(phase),
+        reflux_to_feed_ratio: NOMINAL_SETPOINT_B_12 + Math.cos(phase) * 0.050000,
+        percent_jet_flood: 78.500000 * (1 + 0.002 * Math.sin(phase)),
+        harmonicDistortion: 0.02 + 0.008 * Math.abs(Math.sin(phase)),
+        ambientStressFactor: 1.0 + 0.03 * Math.abs(Math.cos(phase)),
+        redundantChannelHealthy: true,
+      };
+      results.push(this.stepFilter(pkt));
+    }
+    return results;
+  }
+}
+
+export class FairJetFloodingMonitorDeterministicSimulatorM12S3 {
+  private readonly nodeId: string;
+  private readonly dtSec: number;
+  private readonly setpoint: number;
+  private readonly tolerance: number;
+  private stateX: [number, number, number, number];
+  private covDiag: [number, number, number, number];
