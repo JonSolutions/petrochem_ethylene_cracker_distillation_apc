@@ -699,3 +699,5 @@ export function evaluateZeolite3ADehydratorSensitivityProfileP9(
   };
 }
 
+export function evaluateDilutionSteamRatioLoopSensitivityProfileP10(
+  stateVal: number,
