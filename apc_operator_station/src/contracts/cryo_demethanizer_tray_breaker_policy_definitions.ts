@@ -413,3 +413,5 @@ export class FairJetFloodingMonitorDeterministicSimulatorM12S3 {
 
   public stepFilter(pkt: SteamQuenchCoolerPacket): SteamQuenchCoolerEval {
     this.processedFrames += 1;
+    if (!this.validatePacket(pkt)) {
+      this.consecutiveFaults += 1;
