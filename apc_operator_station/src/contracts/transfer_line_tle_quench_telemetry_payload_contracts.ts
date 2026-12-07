@@ -244,3 +244,8 @@ export class ColdBoxTurboexpanderDeterministicSimulatorM11S2 {
     if (pkt.harmonicDistortion < 0 || pkt.harmonicDistortion > 1) return false;
     return pkt.ambientStressFactor > 0;
   }
+
+  public stepFilter(pkt: MillisecCrackingTubePacket): MillisecCrackingTubeEval {
+    this.processedFrames += 1;
+    if (!this.validatePacket(pkt)) {
+      this.consecutiveFaults += 1;
