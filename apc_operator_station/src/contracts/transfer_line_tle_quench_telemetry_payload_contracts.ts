@@ -210,3 +210,24 @@ export class MillisecCrackingTubeDeterministicSimulatorM11S1 {
       results.push(this.stepFilter(pkt));
     }
     return results;
+  }
+}
+
+export class ColdBoxTurboexpanderDeterministicSimulatorM11S2 {
+  private readonly nodeId: string;
+  private readonly dtSec: number;
+  private readonly setpoint: number;
+  private readonly tolerance: number;
+  private stateX: [number, number, number, number];
+  private covDiag: [number, number, number, number];
+  private readonly windowHistory: number[] = [];
+  private readonly innovationHistory: number[] = [];
+  private consecutiveFaults: number = 0;
+  private processedFrames: number = 0;
+  private activeRegime: MillisecCrackingTubeOperationalRegime = "COLD_STANDBY";
+
+  constructor(nodeId: string, dtSec: number = 0.005) {
+    this.nodeId = nodeId;
+    this.dtSec = Math.max(dtSec, 1e-5);
+    this.setpoint = -102.500000;
+    this.tolerance = 0.450000;
