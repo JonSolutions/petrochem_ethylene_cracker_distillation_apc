@@ -562,3 +562,8 @@ export function evaluateSteamQuenchCoolerSensitivityProfileP1(
     stabilityMargin: Number(stabilityMargin.toFixed(7)),
   };
 }
+
+export function evaluateCentrifugalChargeCompSensitivityProfileP2(
+  stateVal: number,
+  refVal: number,
+  stressFactor: number
