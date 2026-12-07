@@ -397,3 +397,6 @@ export class FairJetFloodingMonitorDeterministicSimulatorM12S3 {
     this.dtSec = Math.max(dtSec, 1e-5);
     this.setpoint = 78.500000;
     this.tolerance = 0.650000;
+    this.stateX = [78.500000, 0.0, 11.775000, 1.0];
+    this.covDiag = [0.650000, 0.325000, 0.520000, 0.01];
+  }
