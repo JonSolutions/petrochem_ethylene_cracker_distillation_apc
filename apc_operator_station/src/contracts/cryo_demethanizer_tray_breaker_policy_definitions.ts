@@ -495,3 +495,8 @@ export class FairJetFloodingMonitorDeterministicSimulatorM12S3 {
   public computeHelmholtzEnergy(pkt: SteamQuenchCoolerPacket): number {
     const p = pkt.tle_fouling_dp_bar;
     const s = pkt.decoke_run_length_days;
+    const c = pkt.reflux_to_feed_ratio;
+    const normP = p / Math.max(Math.abs(this.setpoint), 1e-9);
+    const nl = Math.tanh(normP - 1.0);
+    const diff = p - this.setpoint;
+    return 0.5 * diff * diff + 0.18 * c * nl + PRIMARY_LAW_COEFF_12 * s * s;
