@@ -179,3 +179,4 @@ export class FrontEndHydrogenationDeterministicSimulatorM16S1 {
     const limit = Math.abs(this.setpoint) * 0.45 + 5.0;
     return Math.max(-limit, Math.min(limit, raw));
   }
+
