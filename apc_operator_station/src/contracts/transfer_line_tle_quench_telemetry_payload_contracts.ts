@@ -332,3 +332,11 @@ export class ColdBoxTurboexpanderDeterministicSimulatorM11S2 {
     const c = pkt.overhead_ethylene_loss_ppm;
     const normP = p / Math.max(Math.abs(this.setpoint), 1e-9);
     const nl = Math.tanh(normP - 1.0);
+    const diff = p - this.setpoint;
+    return 0.5 * diff * diff + 0.18 * c * nl + PRIMARY_LAW_COEFF_11 * s * s;
+  }
+
+  public computeControlActuation(): number {
+    const err = this.setpoint - this.stateX[0];
+    const vel = this.stateX[1];
+    const tail = this.innovationHistory.slice(-16);
