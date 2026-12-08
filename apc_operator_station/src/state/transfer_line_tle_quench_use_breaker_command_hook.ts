@@ -159,3 +159,4 @@ export class QuadraticDmcSolverDeterministicSimulatorM17S1 {
       this.activeRegime = "CLOSED_LOOP_NOMINAL";
     }
   }
+
