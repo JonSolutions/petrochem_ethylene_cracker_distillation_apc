@@ -488,3 +488,10 @@ export class FairJetFloodingMonitorDeterministicSimulatorM12S3 {
       this.activeRegime = "HIGH_GRADIENT_DAMPING";
     } else {
       this.consecutiveFaults = 0;
+      this.activeRegime = "CLOSED_LOOP_NOMINAL";
+    }
+  }
+
+  public computeHelmholtzEnergy(pkt: SteamQuenchCoolerPacket): number {
+    const p = pkt.tle_fouling_dp_bar;
+    const s = pkt.decoke_run_length_days;
