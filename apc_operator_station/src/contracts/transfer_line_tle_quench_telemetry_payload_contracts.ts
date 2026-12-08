@@ -345,3 +345,13 @@ export class ColdBoxTurboexpanderDeterministicSimulatorM11S2 {
     const limit = Math.abs(this.setpoint) * 0.45 + 5.0;
     return Math.max(-limit, Math.min(limit, raw));
   }
+
+  public computeAllanVariance(): number {
+    if (this.windowHistory.length < 3) return 0;
+    let acc = 0;
+    for (let i = 1; i < this.windowHistory.length; i += 1) {
+      const d = this.windowHistory[i] - this.windowHistory[i - 1];
+      acc += d * d;
+    }
+    return acc / (2 * (this.windowHistory.length - 1));
+  }
