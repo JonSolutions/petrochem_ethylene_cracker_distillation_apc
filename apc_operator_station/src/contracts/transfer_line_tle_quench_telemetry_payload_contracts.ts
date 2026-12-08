@@ -324,3 +324,11 @@ export class ColdBoxTurboexpanderDeterministicSimulatorM11S2 {
       this.consecutiveFaults = 0;
       this.activeRegime = "CLOSED_LOOP_NOMINAL";
     }
+  }
+
+  public computeHelmholtzEnergy(pkt: MillisecCrackingTubePacket): number {
+    const p = pkt.coil_outlet_cot_celsius;
+    const s = pkt.propylene_ethylene_ratio;
+    const c = pkt.overhead_ethylene_loss_ppm;
+    const normP = p / Math.max(Math.abs(this.setpoint), 1e-9);
+    const nl = Math.tanh(normP - 1.0);
