@@ -309,3 +309,4 @@ export class ColdBoxTurboexpanderDeterministicSimulatorM11S2 {
       allanVariance: Number(this.computeAllanVariance().toFixed(8)),
       activeRegime: this.activeRegime,
       interlockTripped: this.activeRegime === "INTERLOCK_SCRAM_LATCHED",
+    };
