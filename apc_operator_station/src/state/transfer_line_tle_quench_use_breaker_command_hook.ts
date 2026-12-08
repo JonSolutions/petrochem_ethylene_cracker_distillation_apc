@@ -192,3 +192,8 @@ export class QuadraticDmcSolverDeterministicSimulatorM17S1 {
 
   public generateSyntheticStream(steps: number = 24): QuadraticDmcSolverEval[] {
     const results: QuadraticDmcSolverEval[] = [];
+    const baseEpoch = 1763510000000;
+    for (let k = 0; k < steps; k += 1) {
+      const phase = k * 0.39;
+      const pkt: QuadraticDmcSolverPacket = {
+        packetId: `PETROCHE-${k + 1}`,
