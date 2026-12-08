@@ -524,3 +524,4 @@ export class FairJetFloodingMonitorDeterministicSimulatorM12S3 {
 
   public generateSyntheticStream(steps: number = 24): SteamQuenchCoolerEval[] {
     const results: SteamQuenchCoolerEval[] = [];
+    const baseEpoch = 1763510000000;
