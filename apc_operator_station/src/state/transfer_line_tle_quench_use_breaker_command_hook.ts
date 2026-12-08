@@ -188,3 +188,7 @@ export class QuadraticDmcSolverDeterministicSimulatorM17S1 {
       acc += d * d;
     }
     return acc / (2 * (this.windowHistory.length - 1));
+  }
+
+  public generateSyntheticStream(steps: number = 24): QuadraticDmcSolverEval[] {
+    const results: QuadraticDmcSolverEval[] = [];
