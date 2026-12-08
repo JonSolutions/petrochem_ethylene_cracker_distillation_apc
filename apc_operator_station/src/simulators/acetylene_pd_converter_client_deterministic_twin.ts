@@ -747,3 +747,12 @@ export function evaluateMillisecCrackingTubeSensitivityProfileP12(
     normResidual: Number(norm.toFixed(7)),
     jacobianTrace: Number(jacobianTrace.toFixed(7)),
     stabilityMargin: Number(stabilityMargin.toFixed(7)),
+  };
+}
+
+export function evaluateSteamQuenchCoolerSensitivityProfileP13(
+  stateVal: number,
+  refVal: number,
+  stressFactor: number
+): { normResidual: number; jacobianTrace: number; stabilityMargin: number } {
+  const denom = Math.max(Math.abs(refVal), 1e-9);
