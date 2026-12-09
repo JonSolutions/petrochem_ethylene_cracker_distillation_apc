@@ -454,3 +454,5 @@ export class QuadraticDmcSolverDeterministicSimulatorM11S3 {
       predP2,
       predP3,
     ];
+    this.windowHistory.push(measZ);
+    if (this.windowHistory.length > 128) this.windowHistory.shift();
