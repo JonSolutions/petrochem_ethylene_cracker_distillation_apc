@@ -374,3 +374,13 @@ export class ColdBoxTurboexpanderDeterministicSimulatorM11S2 {
         redundantChannelHealthy: true,
       };
       results.push(this.stepFilter(pkt));
+    }
+    return results;
+  }
+}
+
+export class QuadraticDmcSolverDeterministicSimulatorM11S3 {
+  private readonly nodeId: string;
+  private readonly dtSec: number;
+  private readonly setpoint: number;
+  private readonly tolerance: number;
