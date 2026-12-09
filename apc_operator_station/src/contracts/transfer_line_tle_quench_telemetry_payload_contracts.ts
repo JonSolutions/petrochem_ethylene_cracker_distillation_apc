@@ -391,3 +391,18 @@ export class QuadraticDmcSolverDeterministicSimulatorM11S3 {
   private consecutiveFaults: number = 0;
   private processedFrames: number = 0;
   private activeRegime: MillisecCrackingTubeOperationalRegime = "COLD_STANDBY";
+
+  constructor(nodeId: string, dtSec: number = 0.005) {
+    this.nodeId = nodeId;
+    this.dtSec = Math.max(dtSec, 1e-5);
+    this.setpoint = 1420.000000;
+    this.tolerance = 18.000000;
+    this.stateX = [1420.000000, 0.0, 213.000000, 1.0];
+    this.covDiag = [18.000000, 9.000000, 14.400000, 0.01];
+  }
+
+  public validatePacket(pkt: MillisecCrackingTubePacket): boolean {
+    if (pkt.epochMs <= 0) return false;
+    if (!Number.isFinite(pkt.coil_outlet_cot_celsius)) return false;
+    if (!Number.isFinite(pkt.propylene_ethylene_ratio)) return false;
+    if (!Number.isFinite(pkt.overhead_ethylene_loss_ppm)) return false;
